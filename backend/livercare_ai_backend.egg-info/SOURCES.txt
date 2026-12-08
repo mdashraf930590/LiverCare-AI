@@ -1,0 +1,6 @@
+pyproject.toml
+livercare_ai_backend.egg-info/PKG-INFO
+livercare_ai_backend.egg-info/SOURCES.txt
+livercare_ai_backend.egg-info/dependency_links.txt
+livercare_ai_backend.egg-info/requires.txt
+livercare_ai_backend.egg-info/top_level.txt

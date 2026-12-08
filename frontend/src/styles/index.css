@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --border-subtle: #e2e8f0;
+  --blue-primary: #1d4ed8;
+  --blue-hover: #1e40af;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--navy-800);
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--navy-900);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-clinical {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible native modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 0;
+  background: var(--surface);
+  color: var(--navy-800);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.2);
+  max-width: min(92vw, 38rem);
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive Data Table container queries & sticky headers */
+.clinical-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.clinical-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #f8fafc;
+}
+
+@container (width < 640px) {
+  .clinical-table.responsive-stack thead {
+    display: none;
+  }
+  .clinical-table.responsive-stack,
+  .clinical-table.responsive-stack tbody,
+  .clinical-table.responsive-stack tr,
+  .clinical-table.responsive-stack td {
+    display: block;
+    width: 100%;
+  }
+  .clinical-table.responsive-stack tr {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    margin-block-end: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #ffffff;
+  }
+  .clinical-table.responsive-stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .clinical-table.responsive-stack td:last-child {
+    border-bottom: none;
+  }
+  .clinical-table.responsive-stack td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Visually hidden helper for screen reader live announcements */
+.sr-only-live {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Patient 360 EHR visual dot-grid canvas */
+.ehr-dot-canvas {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+
+.hero-clinical-gradient {
+  background: linear-gradient(135deg, #eef6ff 0%, #f6faff 52%, #e4f0ff 100%);
+}

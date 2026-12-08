@@ -1,0 +1,32 @@
+Metadata-Version: 2.4
+Name: livercare-ai-backend
+Version: 1.0.0
+Summary: LiverCare AI – Intelligent Multi-Agent Clinical Intelligence and Hospital Workflow Automation System
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.32.0
+Requires-Dist: sqlalchemy>=2.0.36
+Requires-Dist: alembic>=1.14.0
+Requires-Dist: pydantic>=2.10.0
+Requires-Dist: pydantic-settings>=2.6.0
+Requires-Dist: email-validator>=2.2.0
+Requires-Dist: python-jose[cryptography]>=3.3.0
+Requires-Dist: passlib[bcrypt]>=1.7.4
+Requires-Dist: bcrypt==4.0.1
+Requires-Dist: python-multipart>=0.0.17
+Requires-Dist: psycopg[binary]>=3.2.0
+Requires-Dist: aiosqlite>=0.20.0
+Requires-Dist: redis>=5.2.0
+Requires-Dist: qdrant-client>=1.12.0
+Requires-Dist: langgraph>=0.2.50
+Requires-Dist: langchain-core>=0.3.20
+Requires-Dist: pymupdf>=1.24.14
+Requires-Dist: pytesseract>=0.3.13
+Requires-Dist: pillow>=11.0.0
+Requires-Dist: numpy>=1.26.0
+Requires-Dist: httpx>=0.28.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24.0; extra == "dev"
+Requires-Dist: pytest-cov>=6.0.0; extra == "dev"
+Requires-Dist: ruff>=0.8.0; extra == "dev"

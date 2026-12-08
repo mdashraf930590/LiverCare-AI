@@ -1,0 +1,8 @@
+backend/.venv
+backend/tests
+backend/*.db
+backend/qdrant_local_data
+backend/storage
+frontend/node_modules
+frontend/dist
+.git
